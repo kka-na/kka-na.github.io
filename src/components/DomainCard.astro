@@ -17,10 +17,11 @@ const imageAlt = domain.imageAlt ?? domain.title;
 	aria-label={`${domain.title} image`}
 	aria-pressed="false"
 >
-	<span class="domain-face domain-face-front soft-card soft-card-lift p-6">
+	<span class="domain-face domain-face-front soft-card p-6">
 		<span class="ml-0 mt-1 block h-2 w-20 rounded-full bg-[#fb481d]"></span>
-		<span class="mt-3 block text-lg font-black text-[#141414]">
-			{domain.title}
+		<span class="mt-3 flex items-center justify-between gap-2">
+			<span class="text-lg font-black text-[#141414]">{domain.title}</span>
+			<span class="card-action" aria-hidden="true">↻</span>
 		</span>
 		<span class="mt-4 block text-sm leading-6 text-[#141414]">{domain.description}</span>
 		<span class="domain-bullets mt-5 flex flex-wrap gap-2">
@@ -31,7 +32,6 @@ const imageAlt = domain.imageAlt ?? domain.title;
 				</span>
 			))}
 		</span>
-		<span class="domain-flip-cue" aria-hidden="true">↻</span>
 	</span>
 	<span class="domain-face domain-face-back soft-card" aria-hidden="true">
 		<img

@@ -94,6 +94,32 @@ button:focus-visible {
 	background: #ffffff;
 }
 
+.card-action {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 1.85rem;
+	height: 1.85rem;
+	border-radius: 9999px;
+	border: 1px solid rgba(251, 72, 29, 0.35);
+	background: transparent;
+	color: var(--color-core);
+	font-size: 1rem;
+	font-weight: 900;
+	line-height: 1;
+	transition:
+		background 160ms ease,
+		transform 160ms ease;
+}
+
+.project-card:hover .card-action,
+.domain-flip-card:hover .card-action,
+.award-flip-card:hover .card-action,
+a.card-action:hover {
+	background: rgba(251, 72, 29, 0.12);
+}
+
 .soft-card-lift {
 	transition:
 		transform 180ms ease,
@@ -546,20 +572,12 @@ html:lang(ko) .heading-orb-sm::before {
 	transform: rotateY(180deg);
 }
 
-.domain-flip-card:hover .domain-face-front {
-	transform: rotateY(-8deg) translateY(-0.18rem);
-}
-
 .domain-flip-card.is-flipped .domain-face-front {
 	transform: rotateY(-180deg);
 }
 
 .domain-flip-card.is-flipped .domain-face-back {
 	transform: rotateY(0deg);
-}
-
-.domain-flip-card.is-flipped:hover .domain-face-back {
-	transform: rotateY(8deg) translateY(-0.18rem);
 }
 
 .domain-flip-card:focus-visible {
@@ -583,37 +601,6 @@ html:lang(ko) .heading-orb-sm::before {
 	margin-top: 0;
 	width: 0.28rem;
 	height: 0.28rem;
-}
-
-.domain-flip-cue {
-	position: absolute;
-	right: 1rem;
-	bottom: 1rem;
-	display: inline-flex;
-	width: 2rem;
-	height: 2rem;
-	align-items: center;
-	justify-content: center;
-	border-radius: 9999px;
-	background-image:
-		var(--orb-noise),
-		var(--detail-orb-gradient);
-	background-size: 180px 180px, auto;
-	background-blend-mode: soft-light, normal;
-	color: var(--color-background);
-	font-size: 0.95rem;
-	font-weight: 900;
-	opacity: 0;
-	transform: rotate(-18deg) scale(0.82);
-	transition:
-		opacity 180ms ease,
-		transform 180ms ease;
-}
-
-.domain-flip-card:hover .domain-flip-cue,
-.domain-flip-card:focus-visible .domain-flip-cue {
-	opacity: 1;
-	transform: rotate(0deg) scale(1);
 }
 
 .award-flip-card {
@@ -695,37 +682,6 @@ html:lang(ko) .award-name {
 .award-flip-card:focus-visible {
 	outline: 2px solid var(--color-core);
 	outline-offset: 6px;
-}
-
-.award-flip-cue {
-	position: absolute;
-	right: 1rem;
-	bottom: 1rem;
-	display: inline-flex;
-	width: 2.1rem;
-	height: 2.1rem;
-	align-items: center;
-	justify-content: center;
-	border-radius: 9999px;
-	background-image:
-		var(--orb-noise),
-		var(--detail-orb-gradient);
-	background-size: 180px 180px, auto;
-	background-blend-mode: soft-light, normal;
-	color: var(--color-background);
-	font-size: 1rem;
-	font-weight: 900;
-	opacity: 0;
-	transform: rotate(-18deg) scale(0.82);
-	transition:
-		opacity 180ms ease,
-		transform 180ms ease;
-}
-
-.award-flip-card:hover .award-flip-cue,
-.award-flip-card:focus-visible .award-flip-cue {
-	opacity: 1;
-	transform: rotate(0deg) scale(1);
 }
 
 .award-certificate-frame {
@@ -1364,14 +1320,6 @@ html:lang(ko) .award-name {
 		height: 0.2rem;
 	}
 
-	.domain-flip-cue {
-		right: 0.45rem;
-		bottom: 0.45rem;
-		width: 1.2rem;
-		height: 1.2rem;
-		font-size: 0.62rem;
-	}
-
 	.award-flip-card {
 		max-width: none;
 		min-height: auto;
@@ -1411,14 +1359,6 @@ html:lang(ko) .award-name {
 
 	.award-card .pt-6 {
 		padding-top: 0.9rem !important;
-	}
-
-	.award-flip-cue {
-		right: 0.55rem;
-		bottom: 0.55rem;
-		width: 1.45rem;
-		height: 1.45rem;
-		font-size: 0.8rem;
 	}
 
 	.contact-socials a,

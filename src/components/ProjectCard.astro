@@ -8,12 +8,11 @@ interface Props {
 
 const { project, lang } = Astro.props;
 const fallbackImage = '/images/projects/placeholder-cover.png';
-const hoverHint = lang === 'ko' ? '클릭하면 상세보기로 이동합니다' : 'Click to view details';
 ---
 
 <a
 	href={`/${lang}/work/${project.slug}`}
-	class="project-card soft-card soft-card-lift group relative flex h-full flex-col overflow-hidden p-3"
+	class="project-card soft-card relative flex h-full flex-col overflow-hidden p-3"
 	aria-label={`${project.title} case study`}
 >
 	<div class="ml-3 mt-3 h-2 w-20 rounded-full bg-[#fb481d]"></div>
@@ -23,7 +22,7 @@ const hoverHint = lang === 'ko' ? '클릭하면 상세보기로 이동합니다'
 			alt={project.imageAlt}
 			loading="lazy"
 			onerror={`this.onerror=null;this.src='${fallbackImage}';`}
-			class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+			class="h-full w-full object-cover"
 		/>
 	</div>
 	<div class="project-card-body flex flex-1 flex-col p-5">
@@ -31,7 +30,10 @@ const hoverHint = lang === 'ko' ? '클릭하면 상세보기로 이동합니다'
 			<span class="font-bold text-[#141414]">{project.year}</span>
 			<span>{project.category}</span>
 		</div>
-		<h3 class="mt-5 text-2xl font-black leading-tight text-[#141414]">{project.title}</h3>
+		<div class="mt-5 flex items-start justify-between gap-3">
+			<h3 class="text-2xl font-black leading-tight text-[#141414]">{project.title}</h3>
+			<span class="card-action" aria-hidden="true">+</span>
+		</div>
 		<p class="mt-3 text-sm font-semibold text-[#141414]">{project.subtitle}</p>
 		<p class="mt-5 flex-1 text-sm leading-6 text-[#141414]">{project.summary}</p>
 		<div class="mt-6 flex flex-wrap gap-2">
@@ -42,7 +44,4 @@ const hoverHint = lang === 'ko' ? '클릭하면 상세보기로 이동합니다'
 			))}
 		</div>
 	</div>
-	<span class="pointer-events-none absolute bottom-5 right-5 translate-y-2 rounded-full bg-[#141414] px-4 py-2 text-xs font-bold text-[#ffffff] opacity-0 shadow-[0_14px_36px_#eeeeee] transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-		{hoverHint}
-	</span>
 </a>

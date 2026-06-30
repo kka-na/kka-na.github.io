@@ -46,7 +46,7 @@ const certificateAlt = award.imageAlt ?? labels[lang].certificateAlt;
 		<span class="award-issuer mt-6 block font-semibold leading-6 text-[#fb481d]">
 			{award.issuer} ·<br /> {award.organization}
 		</span>
-		<span class="mt-auto block space-y-4 pt-6 text-sm">
+		<span class="mt-auto flex items-end justify-between gap-3 pt-6 text-sm">
 			<span class="block">
 				<span class="block font-semibold uppercase tracking-[0.18em] text-[#141414]">{labels[lang].recipients}</span>
 				<span class="mt-1 block leading-6 text-[#141414]">
@@ -62,8 +62,8 @@ const certificateAlt = award.imageAlt ?? labels[lang].certificateAlt;
 					))}
 				</span>
 			</span>
+			<span class="card-action" aria-hidden="true">↻</span>
 		</span>
-		<span class="award-flip-cue" aria-hidden="true">↻</span>
 		<span class="sr-only">{labels[lang].flip}</span>
 	</span>
 	<span class="award-card award-face award-face-back soft-card p-4" aria-hidden="true">
