@@ -1,0 +1,91 @@
+---
+import type { Award, Locale } from '../data/types';
+
+interface Props {
+	award: Award;
+	lang: Locale;
+}
+
+const { award, lang } = Astro.props;
+const [awardName, ...awardContextParts] = award.title.split(',');
+const awardContext = awardContextParts.join(',').trim();
+const labels = {
+	en: {
+		recipients: 'Recipients',
+		flip: 'Click to view certificate',
+		return: 'Click to return',
+		certificateAlt: 'Award certificate image',
+	},
+	ko: {
+		recipients: '수상자',
+		flip: '클릭하면 상장을 볼 수 있습니다',
+		return: '클릭하면 돌아갑니다',
+		certificateAlt: '상장 이미지',
+	},
+};
+const highlightedName = lang === 'ko' ? '김가나' : 'Kana Kim';
+const certificateImage = award.image ?? '/images/awards/certificate-placeholder.svg';
+const certificateAlt = award.imageAlt ?? labels[lang].certificateAlt;
+---
+
+<button
+	type="button"
+	class="award-flip-card"
+	data-award-flip
+	aria-label={`${labels[lang].flip}: ${award.title}`}
+	aria-pressed="false"
+>
+	<span class="award-card award-face award-face-front soft-card p-6">
+		<span>
+			<span class="block text-sm font-bold text-[#141414]">{award.year}</span>
+			<span class="mt-4 block text-xl font-black text-[#141414]">
+				<span class="award-name">{awardName}</span>
+				{awardContext && <span class="mt-2 block text-base font-semibold leading-6 text-[#141414]">{awardContext}</span>}
+			</span>
+		</span>
+		<span class="award-issuer mt-6 block font-semibold leading-6 text-[#fb481d]">
+			{award.issuer} ·<br /> {award.organization}
+		</span>
+		<span class="mt-auto block space-y-4 pt-6 text-sm">
+			<span class="block">
+				<span class="block font-semibold uppercase tracking-[0.18em] text-[#141414]">{labels[lang].recipients}</span>
+				<span class="mt-1 block leading-6 text-[#141414]">
+					{award.recipients.map((recipient, index) => (
+						<>
+							{index > 0 && <span>, </span>}
+							{recipient === highlightedName ? (
+								<strong class="font-black text-[#141414]">{recipient}</strong>
+							) : (
+								<span>{recipient}</span>
+							)}
+						</>
+					))}
+				</span>
+			</span>
+		</span>
+		<span class="award-flip-cue" aria-hidden="true">↻</span>
+		<span class="sr-only">{labels[lang].flip}</span>
+	</span>
+	<span class="award-card award-face award-face-back soft-card p-4" aria-hidden="true">
+		<span class="award-certificate-frame">
+			<img
+				class="award-certificate-image"
+				src={certificateImage}
+				alt={certificateAlt}
+				loading="lazy"
+			/>
+		</span>
+	</span>
+</button>
+
+<script>
+	document.querySelectorAll('[data-award-flip]').forEach((button) => {
+		if (button.dataset.flipBound === 'true') return;
+		button.dataset.flipBound = 'true';
+
+		button.addEventListener('click', () => {
+			const isFlipped = button.classList.toggle('is-flipped');
+			button.setAttribute('aria-pressed', String(isFlipped));
+		});
+	});
+</script>

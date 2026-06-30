@@ -1,0 +1,33 @@
+---
+import { profile } from '../data/profile';
+import type { Locale } from '../data/types';
+
+interface Props {
+	lang: Locale;
+}
+
+const { lang } = Astro.props;
+const content = profile[lang];
+---
+
+<footer class="surface-texture bg-[#ffffff]">
+	<div class="h-1 bg-[#fb481d]"></div>
+	<div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8">
+		<div>
+			<p class="text-xl font-black text-[#141414]">{content.name}</p>
+			<p class="mt-2 text-sm text-[#141414]">{content.position}</p>
+		</div>
+		<div class="flex flex-wrap gap-3 text-sm text-[#141414]">
+			<a class="transition hover:text-[#141414]" href={`/${lang}`}>{content.navigation.home}</a>
+			<a class="transition hover:text-[#141414]" href={`/${lang}#work`}>
+				{content.navigation.selectedWork}
+			</a>
+			<a class="transition hover:text-[#141414]" href={`/${lang}#publications`}>
+				{content.navigation.publications}
+			</a>
+			<a class="transition hover:text-[#141414]" href={`/${lang}#awards`}>
+				{content.navigation.awards}
+			</a>
+		</div>
+	</div>
+</footer>

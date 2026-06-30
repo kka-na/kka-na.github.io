@@ -1,0 +1,36 @@
+---
+import { profile } from '../data/profile';
+import type { Locale } from '../data/types';
+
+interface Props {
+	lang: Locale;
+}
+
+const { lang } = Astro.props;
+const content = profile[lang];
+---
+
+<section id="top" class="surface-texture relative isolate flex min-h-[52svh] items-center overflow-hidden">
+	<div class="mx-auto grid min-h-[52svh] w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-stretch gap-5 px-4 py-0 sm:gap-8 sm:px-6 lg:px-8">
+		<div class="max-w-3xl self-center">
+			<div class="mb-6 h-1.5 w-16 rounded-full bg-[#fb481d]"></div>
+			<h1 class="text-4xl font-black leading-[1.05] text-[#141414] sm:text-5xl lg:text-6xl">
+				{content.name}
+			</h1>
+			<p class="mt-4 text-lg font-semibold text-[#141414] sm:text-xl">{content.position}</p>
+			<p class="mt-6 max-w-2xl text-2xl font-black leading-tight text-[#141414] sm:text-4xl">
+				{content.coreMessage}
+			</p>
+		</div>
+		<div class="hero-portrait-wrap">
+			<figure class="hero-portrait">
+				<img
+					src="/images/kanakim_new.png"
+					alt={`${content.name} portrait`}
+					class="h-full w-full object-cover"
+					loading="eager"
+				/>
+			</figure>
+		</div>
+	</div>
+</section>

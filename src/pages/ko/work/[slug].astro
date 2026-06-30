@@ -1,0 +1,78 @@
+---
+import LinkButtons from '../../../components/LinkButtons.astro';
+import { profile } from '../../../data/profile';
+import { projectsKo } from '../../../data/projects.ko';
+import type { Project } from '../../../data/types';
+import Layout from '../../../layouts/Layout.astro';
+
+export function getStaticPaths() {
+	return projectsKo.map((project) => ({
+		params: { slug: project.slug },
+		props: { project },
+	}));
+}
+
+interface Props {
+	project: Project;
+}
+
+const lang = 'ko';
+const { project } = Astro.props;
+const content = profile[lang];
+const blocks = [
+	{ image: project.image, label: content.sectionLabels.overview, caption: project.summary },
+	...project.sections,
+];
+---
+
+<Layout title={project.title} description={project.summary} lang={lang}>
+	<main class="bg-[#ffffff]">
+		<section class="surface-texture detail-hero">
+			<div class="detail-hero-graphic" aria-hidden="true"></div>
+			<div class="detail-hero-content mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+				<a class="hover-orange-underline text-sm" href="/ko#work">
+					&lt; {content.sectionLabels.backToWork}
+				</a>
+				<div class="mt-6 flex flex-wrap gap-3 text-sm text-[#141414]">
+					<span class="font-bold text-[#141414]">{project.year}</span>
+					<span>{project.category}</span>
+				</div>
+				<div class="mt-4">
+					<h1 class="max-w-4xl text-4xl font-black leading-tight text-[#141414]">
+						{project.title}
+					</h1>
+					<div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+						<p class="text-lg font-semibold text-[#141414]">{project.subtitle}</p>
+						<div class="detail-link-group">
+							<LinkButtons links={project.links} lang={lang} />
+						</div>
+					</div>
+					<div class="mt-5 flex flex-wrap gap-2">
+						{project.techStack.map((item) => (
+							<span class="chip px-3 py-1.5 text-xs text-[#141414]">{item}</span>
+						))}
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="mx-auto max-w-4xl space-y-10 px-4 py-16 sm:px-6 lg:px-8">
+			{
+				blocks.map((block) => (
+					<figure class="image-card">
+						<img
+							src={block.image}
+							alt={`${project.title} ${block.label}`}
+							loading="lazy"
+							class="w-full bg-white object-cover"
+						/>
+						<figcaption class="bg-[#f5f5f5] p-6 sm:p-8">
+							<h2 class="text-sm font-black uppercase tracking-wide text-[#fb481d]">{block.label}</h2>
+							<p class="mt-2 text-base leading-7 text-[#141414]">{block.caption}</p>
+						</figcaption>
+					</figure>
+				))
+			}
+		</section>
+	</main>
+</Layout>

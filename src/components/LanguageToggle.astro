@@ -1,0 +1,40 @@
+---
+import type { Locale } from '../data/types';
+
+interface Props {
+	currentLang: Locale;
+	pathname: string;
+}
+
+const { currentLang, pathname } = Astro.props;
+const targetLang: Locale = currentLang === 'en' ? 'ko' : 'en';
+const targetPath = pathname.startsWith('/en')
+	? pathname.replace(/^\/en(?=\/|$)/, '/ko')
+	: pathname.startsWith('/ko')
+		? pathname.replace(/^\/ko(?=\/|$)/, '/en')
+		: `/${targetLang}`;
+const targetLabel = targetLang === 'en' ? 'English' : 'Korean';
+const targetShortLabel = targetLang === 'en' ? 'EN' : 'KO';
+---
+
+<a
+	href={targetPath}
+	data-language-toggle
+	class="language-toggle"
+	aria-label={`Switch language to ${targetLabel}`}
+>
+	<span class="language-toggle-button" aria-hidden="true"></span>
+	<span class="language-toggle-label" aria-hidden="true">{targetShortLabel}</span>
+</a>
+
+<script>
+	const languageToggle = document.querySelector<HTMLAnchorElement>('[data-language-toggle]');
+
+	languageToggle?.addEventListener('click', () => {
+		if (!window.location.hash) return;
+
+		const targetUrl = new URL(languageToggle.href);
+		targetUrl.hash = window.location.hash;
+		languageToggle.href = targetUrl.pathname + targetUrl.hash;
+	});
+</script>

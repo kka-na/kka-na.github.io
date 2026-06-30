@@ -1,0 +1,134 @@
+---
+import AwardCard from './AwardCard.astro';
+import DomainCard from './DomainCard.astro';
+import ProjectCard from './ProjectCard.astro';
+import PublicationLinks from './PublicationLinks.astro';
+import { awards } from '../data/awards';
+import { profile } from '../data/profile';
+import { publications } from '../data/publications';
+import { sortLatestFirst } from '../data/sorting';
+import type { Locale, Project } from '../data/types';
+
+interface Props {
+	lang: Locale;
+	workItems: Project[];
+}
+
+const { lang, workItems } = Astro.props;
+const content = profile[lang];
+const selectedWork = sortLatestFirst(workItems.filter((workItem) => workItem.featured));
+const latestPublications = sortLatestFirst(publications[lang]);
+const latestAwards = sortLatestFirst(awards[lang]);
+---
+
+<main class="bg-[#ffffff]">
+	<section id="domains" class="bg-[#ffffff]">
+		<div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+			<div class="max-w-3xl">
+				<h2 class="text-4xl font-black leading-tight text-[#141414]">
+					<span class="heading-orb">{content.sectionLabels.domains}</span>
+				</h2>
+			</div>
+			<div class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
+				{content.domains.map((domain) => <DomainCard domain={domain} />)}
+			</div>
+		</div>
+	</section>
+
+	<section id="work" class="surface-tint">
+		<div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+			<div class="max-w-3xl">
+				<h2 class="text-4xl font-black leading-tight text-[#141414]">
+					<span class="heading-orb">{content.sectionLabels.selectedWork}</span>
+				</h2>
+			</div>
+			<div class="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+				{
+					selectedWork.map((workItem) => (
+						<ProjectCard project={workItem} lang={lang} />
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section id="publications" class="bg-[#ffffff]">
+		<div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+			<div>
+				<h2 class="text-4xl font-black leading-tight text-[#141414]">
+					<span class="heading-orb">{content.sectionLabels.publications}</span>
+				</h2>
+			</div>
+			<div class="mt-10 grid gap-5 lg:grid-cols-3">
+				{latestPublications.map((publication) => (
+					<article class="soft-card p-6">
+						<p class="text-sm font-bold text-[#141414]">{publication.year} · {publication.type}</p>
+						<h3 class="mt-4 text-xl font-black text-[#141414]">{publication.title}</h3>
+						<p class="mt-3 text-sm text-[#141414]">{publication.venue}</p>
+						<p class="mt-4 text-sm leading-6 text-[#141414]">{publication.summary}</p>
+						<PublicationLinks links={publication.links} lang={lang} />
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section id="awards" class="surface-tint">
+		<div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+			<h2 class="text-4xl font-black leading-tight text-[#141414]">
+				<span class="heading-orb">{content.sectionLabels.awards}</span>
+			</h2>
+			<div class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 lg:gap-5">
+				{latestAwards.map((award) => (
+					<AwardCard award={award} lang={lang} />
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section id="contact" class="bg-[#ffffff]">
+		<div class="mx-auto grid max-w-7xl gap-8 px-4 py-20 sm:px-6 md:grid-cols-[1fr_auto] md:items-center lg:px-8">
+			<div>
+				<h2 class="text-4xl font-black leading-tight text-[#141414]">
+					<span class="heading-orb">{content.contact.title}</span>
+				</h2>
+				<p class="mt-5 max-w-3xl text-base leading-7 text-[#141414]">{content.contact.intro}</p>
+			</div>
+			<ul class="contact-socials" aria-label="Contact links">
+				<li class="icon-content">
+					<a href={content.contact.email} data-social="email" aria-label="Email">
+						<span class="filled"></span>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path
+								fill="currentColor"
+								d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"
+							/>
+						</svg>
+					</a>
+				</li>
+				<li class="icon-content">
+					<a href={content.contact.github} data-social="github" aria-label="GitHub">
+						<span class="filled"></span>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path
+								fill="currentColor"
+								d="M12 2C6.48 2 2 6.58 2 12.24c0 4.52 2.87 8.35 6.84 9.71.5.09.68-.22.68-.49 0-.24-.01-1.05-.01-1.9-2.51.47-3.16-.63-3.36-1.2-.11-.29-.6-1.19-1.03-1.43-.35-.19-.85-.67-.01-.68.79-.01 1.35.74 1.54 1.04.9 1.55 2.34 1.11 2.91.85.09-.67.35-1.11.64-1.37-2.22-.26-4.55-1.14-4.55-5.05 0-1.11.39-2.02 1.03-2.73-.1-.26-.45-1.3.1-2.69 0 0 .84-.28 2.75 1.04A9.35 9.35 0 0 1 12 7c.85 0 1.71.12 2.51.34 1.91-1.32 2.75-1.04 2.75-1.04.55 1.39.2 2.43.1 2.69.64.71 1.03 1.61 1.03 2.73 0 3.92-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.8 0 .27.18.59.69.49A10.1 10.1 0 0 0 22 12.24C22 6.58 17.52 2 12 2Z"
+							/>
+						</svg>
+					</a>
+				</li>
+				<li class="icon-content">
+					<a href={content.contact.linkedin} data-social="linkedin" aria-label="LinkedIn">
+						<span class="filled"></span>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path
+								fill="currentColor"
+								d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"
+							/>
+						</svg>
+					</a>
+				</li>
+			</ul>
+		</div>
+	</section>
+</main>

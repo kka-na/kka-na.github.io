@@ -1,0 +1,326 @@
+import type { Project } from './types';
+
+const img = (slug: string, name: string) => `/images/projects/${slug}/${name}.png`;
+
+export const projectsEn: Project[] = [
+	{
+		slug: 'urban-autonomous-driving-full-stack-system',
+		title: 'Urban Autonomous Driving Full-Stack System',
+		subtitle: 'Vehicle-level stack integration for urban driving scenarios',
+		year: '2024',
+		role: 'Autonomous driving systems engineer',
+		category: 'Vehicle System / Field Validation',
+		summary:
+			'Integrated data, perception, behavior decision, planning, control, and vehicle communication into a testable urban autonomous driving system.',
+		image: img('urban-autonomous-driving-full-stack-system', 'cover'),
+		imageAlt:
+			'Urban autonomous driving vehicle with trajectory and HD map visualization for full-stack validation',
+		sections: [
+			{
+				image: img('urban-autonomous-driving-full-stack-system', 'background'),
+				label: 'Background',
+				caption: 'Urban driving only works when perception, decision, planning, control, and the vehicle interface align as one flow.',
+			},
+			{
+				image: img('urban-autonomous-driving-full-stack-system', 'method-1'),
+				label: 'Approach 1',
+				caption: 'Built the processing pipeline from sensor data through perception and behavior decision.',
+			},
+			{
+				image: img('urban-autonomous-driving-full-stack-system', 'method-2'),
+				label: 'Approach 2',
+				caption: 'Connected decisions to planning, control, and the CAN interface so they run on the real vehicle.',
+			},
+			{
+				image: img('urban-autonomous-driving-full-stack-system', 'result-1'),
+				label: 'Result',
+				caption: 'Validated on-road that algorithm outputs turn into actual vehicle motion across urban scenarios.',
+			},
+		],
+		techStack: [
+			'Autonomous driving stack',
+			'ROS',
+			'Python',
+			'C++',
+			'CAN',
+			'Planning',
+			'Control',
+			'Log analysis',
+		],
+		tags: ['Full stack', 'Urban autonomy', 'Vehicle integration', 'Field validation'],
+		links: {
+			github: 'https://github.com/inha-cvl/ADS',
+			youtube: 'https://youtu.be/AoVqLD1mAGU',
+			paper: '#',
+			slides: '#',
+		},
+		featured: true,
+	},
+	{
+		slug: 'v2x-cooperative-driving',
+		title: '5G-NR V2X Cooperative Driving',
+		subtitle: 'Cooperative autonomy through vehicle-infrastructure communication',
+		year: '2024',
+		role: 'V2X systems and validation engineer',
+		category: 'V2X Research / Vehicle System',
+		summary:
+			'Built a cooperative driving workflow connecting V2X message exchange, in-vehicle decision logic, and real-vehicle scenario validation.',
+		image: img('v2x-cooperative-driving', 'cover'),
+		imageAlt: 'Two autonomous vehicles and communication-flow visualization used for V2X cooperative driving validation',
+		sections: [
+			{
+				image: img('v2x-cooperative-driving', 'background'),
+				label: 'Background',
+				caption: 'Cooperative driving requires communication timing, message interpretation, infrastructure context, and vehicle behavior to align within one scenario.',
+			},
+			{
+				image: img('v2x-cooperative-driving', 'method-1'),
+				label: 'Approach 1',
+				caption: 'Designed the 5G-NR V2X message exchange and vehicle-to-vehicle information sharing flow.',
+			},
+			{
+				image: img('v2x-cooperative-driving', 'method-2'),
+				label: 'Approach 2',
+				caption: 'Linked received V2X information to in-vehicle planning and cooperative-maneuver decision logic.',
+			},
+			{
+				image: img('v2x-cooperative-driving', 'result-1'),
+				label: 'Result 1',
+				caption: 'Validated cooperative scenarios such as lane merging with two real vehicles.',
+			},
+			{
+				image: img('v2x-cooperative-driving', 'result-2'),
+				label: 'Result 2',
+				caption: 'Analyzed communication latency and vehicle behavior together to document success and fallback cases.',
+			},
+		],
+		techStack: [
+			'5G-NR V2X',
+			'Cooperative driving',
+			'Scenario validation',
+			'Vehicle communication',
+			'Planning',
+			'Log analysis',
+		],
+		tags: ['V2X', '5G-NR', 'Cooperative driving', 'Connected autonomy'],
+		links: {
+			github: 'https://github.com/kka-na/CCAV-T',
+			youtube: 'https://youtu.be/Ao2DYl1wlCY',
+			paper: '#',
+			slides: '#',
+		},
+		featured: true,
+	},
+	{
+		slug: 'level-4-high-speed-autonomous-driving',
+		title: 'Level 4 High-Speed Autonomous Driving',
+		subtitle: 'High-speed autonomous driving integration and validation',
+		year: '2023',
+		role: 'Planning, control, and system validation engineer',
+		category: 'Competition / Vehicle Control',
+		summary:
+			'Connected planning behavior, control response, and vehicle-level validation evidence for Level 4 high-speed autonomous driving.',
+		image: img('level-4-high-speed-autonomous-driving', 'cover'),
+		imageAlt: 'Level 4 autonomous test vehicle driving on a high-speed circuit',
+		sections: [
+			{
+				image: img('level-4-high-speed-autonomous-driving', 'background'),
+				label: 'Background',
+				caption: 'In high-speed autonomy, timing errors and control instability become larger risks.',
+			},
+			{
+				image: img('level-4-high-speed-autonomous-driving', 'method-1'),
+				label: 'Approach 1',
+				caption: 'Designed planning and speed profiles that account for high-speed constraints.',
+			},
+			{
+				image: img('level-4-high-speed-autonomous-driving', 'method-2'),
+				label: 'Approach 2',
+				caption: 'Connected path-tracking control with vehicle response for stable high-speed behavior.',
+			},
+			{
+				image: img('level-4-high-speed-autonomous-driving', 'result-1'),
+				label: 'Result',
+				caption: 'Validated planning and control performance on a high-speed circuit with the real vehicle.',
+			},
+		],
+		techStack: [
+			'Level 4 autonomy',
+			'Planning',
+			'Control',
+			'Vehicle dynamics',
+			'CAN',
+			'Scenario testing',
+			'Log analysis',
+		],
+		tags: ['Level 4', 'High speed', 'Planning', 'Control'],
+		links: {
+			github: 'https://github.com/kka-na/2024-Automated-Driving-Competition',
+			youtube: 'https://youtu.be/H9ob2RYgfqg',
+			paper: '#',
+			slides: '#',
+		},
+		featured: true,
+	},
+	{
+		slug: 'level-3-temporary-operation-permit-project',
+		title: 'Level 3 Temporary Operation Permit Project',
+		subtitle: 'Permit-driven autonomous driving validation engineering',
+		year: '2023',
+		role: 'Vehicle validation and documentation engineer',
+		category: 'Vehicle System / Field Validation',
+		summary:
+			'Connected system behavior, safety evidence, and field-validation artifacts in Level 3 temporary-operation-permit work.',
+		image: img('level-3-temporary-operation-permit-project', 'cover'),
+		imageAlt: 'Permit validation vehicle shown with a driver take-over notification UI',
+		sections: [
+			{
+				image: img('level-3-temporary-operation-permit-project', 'background'),
+				label: 'Background',
+				caption: 'Permit-driven autonomy demands explainable evidence linking system behavior, safety rationale, and documentation.',
+			},
+			{
+				image: img('level-3-temporary-operation-permit-project', 'method-1'),
+				label: 'Approach 1',
+				caption: 'Defined autonomous functions and safety behavior against temporary-operation-permit requirements.',
+			},
+			{
+				image: img('level-3-temporary-operation-permit-project', 'method-2'),
+				label: 'Approach 2',
+				caption: 'Built verification procedures around safety scenarios such as take-over requests and vehicle response.',
+			},
+			{
+				image: img('level-3-temporary-operation-permit-project', 'result-1'),
+				label: 'Result',
+				caption: 'Organized real-vehicle test results into permit-ready evidence artifacts.',
+			},
+		],
+		techStack: [
+			'Level 3 autonomy',
+			'Temporary operation permit',
+			'Safety validation',
+			'CAN',
+			'Documentation',
+			'Log analysis',
+		],
+		tags: ['Level 3', 'Permit', 'Safety evidence', 'Vehicle validation'],
+		links: {
+			github: 'https://github.com/kka-na/aeye',
+			youtube: 'https://youtube.com/playlist?list=PLUC-sYE2t2Cvm22BE_8wJgWXsxQh_k8iZ',
+			paper: 'https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11219961',
+			slides: '#',
+		},
+		featured: true,
+	},
+	{
+		slug: 'autonomous-driving-dataset-quality-assurance',
+		title: 'Autonomous Driving Dataset Quality Assurance',
+		subtitle: 'Data and perception quality evaluation for downstream autonomy reliability',
+		year: '2022',
+		role: 'Dataset quality and perception evaluation engineer',
+		category: 'Data-Centric AI / Perception Evaluation',
+		summary:
+			'Designed a quality-assurance workflow for autonomous driving datasets and perception outputs that downstream planning and evaluation depend on.',
+		image: img('autonomous-driving-dataset-quality-assurance', 'cover'),
+		imageAlt: 'Autonomous driving dataset quality screen showing object boxes, segmentation, and quality scores',
+		sections: [
+			{
+				image: img('autonomous-driving-dataset-quality-assurance', 'background'),
+				label: 'Background',
+				caption: 'Perception errors and data-quality issues propagate to decision, planning, evaluation, and vehicle behavior.',
+			},
+			{
+				image: img('autonomous-driving-dataset-quality-assurance', 'method-1'),
+				label: 'Approach 1',
+				caption: 'Checked label consistency and scenario coverage through automated dataset cleaning and pruning.',
+			},
+			{
+				image: img('autonomous-driving-dataset-quality-assurance', 'method-2'),
+				label: 'Approach 2',
+				caption: 'Tied perception-output quality to downstream autonomy risk to define evaluation criteria.',
+			},
+			{
+				image: img('autonomous-driving-dataset-quality-assurance', 'result-1'),
+				label: 'Result 1',
+				caption: 'Classified and cleaned dataset defects based on quality metrics.',
+			},
+			{
+				image: img('autonomous-driving-dataset-quality-assurance', 'result-2'),
+				label: 'Result 2',
+				caption: 'Compared perception reliability before and after cleaning to verify the effect.',
+			},
+		],
+		techStack: [
+			'Dataset QA',
+			'Perception evaluation',
+			'Annotation review',
+			'Python',
+			'Metrics',
+			'Scenario analysis',
+		],
+		tags: ['Dataset quality', 'Perception', 'Evaluation', 'QA'],
+		links: {
+			github: 'https://github.com/kka-na/ReliableDataset',
+			youtube: 'https://youtu.be/zZmNyS01ufQ',
+			paper: 'https://doi.org/10.3390/electronics14091882',
+			slides: '#',
+		},
+		featured: true,
+	},
+	{
+		slug: 'rope-dissertation-research',
+		title: 'ROPE Dissertation Research',
+		subtitle: 'Research-driven evaluation for autonomous driving quality',
+		year: '2025',
+		role: 'Researcher and evaluation engineer',
+		category: 'Ph.D. Research / Evaluation Framework',
+		summary:
+			'Developed ROPE as a research and evaluation project connecting autonomous driving quality measurement to engineering judgment.',
+		image: img('rope-dissertation-research', 'cover'),
+		imageAlt: 'ROPE autonomous driving evaluation framework diagram showing R O P axes and metrics',
+		sections: [
+			{
+				image: img('rope-dissertation-research', 'background'),
+				label: 'Background',
+				caption: 'Autonomy evaluation needs metrics that give real decision grounds to data, perception, planning, and control work.',
+			},
+			{
+				image: img('rope-dissertation-research', 'method-1'),
+				label: 'Approach 1',
+				caption: 'Formalized the ROPE evaluation framework for measuring autonomous driving quality.',
+			},
+			{
+				image: img('rope-dissertation-research', 'method-2'),
+				label: 'Approach 2',
+				caption: 'Designed evaluation axes and metrics through experiments to analyze per-scenario quality.',
+			},
+			{
+				image: img('rope-dissertation-research', 'result-1'),
+				label: 'Result 1',
+				caption: 'Quantitatively compared autonomous driving quality across scenario groups.',
+			},
+			{
+				image: img('rope-dissertation-research', 'result-2'),
+				label: 'Result 2',
+				caption: 'Connected evaluation results to data, perception, and vehicle-level validation questions.',
+			},
+		],
+		techStack: [
+			'ROPE',
+			'Research evaluation',
+			'Metrics',
+			'Dataset analysis',
+			'Perception quality',
+			'Python',
+			'Experiment design',
+		],
+		tags: ['ROPE', 'Dissertation', 'Research', 'Evaluation'],
+		links: {
+			github: 'https://github.com/kka-na/ROPE',
+			youtube: 'https://youtu.be/4_CaPzZ1my8',
+			paper: 'https://doi.org/10.1109/OJITS.2026.3698060',
+			slides: '#',
+		},
+		featured: true,
+	},
+];

@@ -1,0 +1,36 @@
+---
+import type { Locale, Publication } from '../data/types';
+
+interface Props {
+	links: Publication['links'];
+	lang: Locale;
+}
+
+const { links, lang } = Astro.props;
+const labels = {
+	en: {
+		paper: 'Paper',
+		slides: 'Slides',
+	},
+	ko: {
+		paper: '논문',
+		slides: '슬라이드',
+	},
+};
+const visibleLinks = Object.entries(links).filter(([, href]) => href && href !== '#');
+---
+
+{visibleLinks.length > 0 && (
+	<div class="mt-6 flex flex-wrap gap-2">
+		{visibleLinks.map(([key, href]) => (
+			<a
+				class="soft-button inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-[#141414]"
+				href={href}
+				target="_blank"
+				rel="noreferrer"
+			>
+				{labels[lang][key as keyof Publication['links']]}
+			</a>
+		))}
+	</div>
+)}

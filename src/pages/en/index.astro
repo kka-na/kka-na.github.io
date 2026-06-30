@@ -1,0 +1,15 @@
+---
+import Hero from '../../components/Hero.astro';
+import HomeSections from '../../components/HomeSections.astro';
+import { profile } from '../../data/profile';
+import { projectsEn } from '../../data/projects.en';
+import Layout from '../../layouts/Layout.astro';
+
+const lang = 'en';
+const content = profile[lang];
+---
+
+<Layout title={content.name} description={content.metaDescription} lang={lang}>
+	<Hero lang={lang} />
+	<HomeSections lang={lang} workItems={projectsEn} />
+</Layout>
